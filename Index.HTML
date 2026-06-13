@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LokalHebat.com</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-pink-100 via-pink-200 to-pink-300 min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-gradient-to-r from-pink-500 to-fuchsia-600 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto p-6">
+        <h1 class="text-4xl font-bold">💖 LokalHebat.com</h1>
+        <p class="mt-2">
+            Platform Agregator UMKM Unggulan Daerah
+        </p>
+    </div>
+</header>
+
+<!-- PROFIL -->
+<section class="max-w-7xl mx-auto p-6">
+    <div class="bg-white rounded-3xl shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-pink-600 mb-3">
+            Profil Daerah
+        </h2>
+        <p>
+            LokalHebat.com hadir untuk membantu promosi produk UMKM lokal
+            agar lebih dikenal masyarakat luas dan meningkatkan ekonomi daerah.
+        </p>
+    </div>
+</section>
+
+<!-- PENCARIAN -->
+<section class="max-w-7xl mx-auto px-6">
+    <input
+        type="text"
+        id="search"
+        placeholder="Cari produk atau nama UMKM..."
+        class="w-full p-4 rounded-xl border-2 border-pink-300 focus:outline-none focus:border-pink-500 shadow"
+    >
+</section>
+
+<!-- MENU KATEGORI -->
+<section class="max-w-7xl mx-auto p-6">
+    <div class="flex flex-wrap gap-3 justify-center">
+
+        <button onclick="filterKategori('Semua')"
+        class="bg-pink-500 text-white px-5 py-2 rounded-full hover:bg-pink-600">
+            Semua
+        </button>
+
+        <button onclick="filterKategori('Kerajinan Tangan')"
+        class="bg-white px-5 py-2 rounded-full shadow">
+            Kerajinan Tangan
+        </button>
+
+        <button onclick="filterKategori('Camilan Khas')"
+        class="bg-white px-5 py-2 rounded-full shadow">
+            Camilan Khas
+        </button>
+
+        <button onclick="filterKategori('Fashion Lokal')"
+        class="bg-white px-5 py-2 rounded-full shadow">
+            Fashion Lokal
+        </button>
+
+        <button onclick="filterKategori('Minuman Herbal')"
+        class="bg-white px-5 py-2 rounded-full shadow">
+            Minuman Herbal
+        </button>
+
+        <button onclick="filterKategori('Pertanian/Tanaman')"
+        class="bg-white px-5 py-2 rounded-full shadow">
+            Pertanian/Tanaman
+        </button>
+
+    </div>
+</section>
+
+<!-- PRODUK -->
+<section class="max-w-7xl mx-auto p-6">
+    <div id="produkContainer"
+    class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    </div>
+</section>
+
+<script>
+
+const produkUMKM = [
+
+/* KERAJINAN */
+{
+id:1,
+nama_produk:"Anyaman Bambu Premium",
+nama_umkm_pembuat:"UMKM Anyam Jaya",
+harga:75000,
+stok:10,
+kategori_umkm:"Kerajinan Tangan",
+gambar:"anyamanbambu.jpeg"
+},
+
+{
+id:2,
+nama_produk:"Batik Tulis Semarang",
+nama_umkm_pembuat:"Batik Nusantara",
+harga:150000,
+stok:8,
+kategori_umkm:"Kerajinan Tangan",
+gambar:"batiktulis.jpeg"
+},
+
+{
+id:3,
+nama_produk:"Gerabah Hias",
+nama_umkm_pembuat:"Gerabah Indah",
+harga:90000,
+stok:12,
+kategori_umkm:"Kerajinan Tangan",
+gambar:"gerabahias.jpeg"
+},
+
+/* CAMILAN */
+{
+id:4,
+nama_produk:"Keripik Pisang",
+nama_umkm_pembuat:"Snack Makmur",
+harga:25000,
+stok:20,
+kategori_umkm:"Camilan Khas",
+gambar:"keripikpisang.jpeg"
+},
+
+{
+id:5,
+nama_produk:"Kue Tradisional",
+nama_umkm_pembuat:"Kue Nusantara",
+harga:30000,
+stok:15,
+kategori_umkm:"Camilan Khas",
+gambar:"kuetradisional.jpeg"
+},
+
+{
+id:6,
+nama_produk:"Sambal Botol",
+nama_umkm_pembuat:"Sambal Mantap",
+harga:20000,
+stok:25,
+kategori_umkm:"Camilan Khas",
+gambar:"sambalbotol.jpeg"
+},
+
+/* FASHION */
+{
+id:7,
+nama_produk:"Kaos Etnik",
+nama_umkm_pembuat:"Fashion Lokal",
+harga:85000,
+stok:10,
+kategori_umkm:"Fashion Lokal",
+gambar:"kaosetnik.jpeg"
+},
+
+{
+id:8,
+nama_produk:"Tas Kain Handmade",
+nama_umkm_pembuat:"Tas Kreatif",
+harga:95000,
+stok:12,
+kategori_umkm:"Fashion Lokal",
+gambar:"taskain.jpeg"
+},
+
+{
+id:9,
+nama_produk:"Aksesoris Handmade",
+nama_umkm_pembuat:"Aksesoris Cantik",
+harga:45000,
+stok:18,
+kategori_umkm:"Fashion Lokal",
+gambar:"gelanghandmade.jpeg"
+},
+
+/* HERBAL */
+{
+id:10,
+nama_produk:"Jamu Modern",
+nama_umkm_pembuat:"Jamu Sehat",
+harga:35000,
+stok:15,
+kategori_umkm:"Minuman Herbal",
+gambar:"jamumodern.jpeg"
+},
+
+{
+id:11,
+nama_produk:"Teh Celup Organik",
+nama_umkm_pembuat:"Teh Nusantara",
+harga:28000,
+stok:20,
+kategori_umkm:"Minuman Herbal",
+gambar:"tehorganik.jpeg"
+},
+
+{
+id:12,
+nama_produk:"Kopi Lokal",
+nama_umkm_pembuat:"Kopi Hebat",
+harga:50000,
+stok:10,
+kategori_umkm:"Minuman Herbal",
+gambar:"kopilokal.jpeg"
+},
+
+/* PERTANIAN */
+{
+id:13,
+nama_produk:"Bibit Mangga",
+nama_umkm_pembuat:"Tani Maju",
+harga:25000,
+stok:30,
+kategori_umkm:"Pertanian/Tanaman",
+gambar:"bibitmangga.jpeg"
+},
+
+{
+id:14,
+nama_produk:"Tanaman Hias",
+nama_umkm_pembuat:"Hijau Asri",
+harga:45000,
+stok:12,
+kategori_umkm:"Pertanian/Tanaman",
+gambar:"tanamanhias.jpeg"
+},
+
+{
+id:15,
+nama_produk:"Pupuk Organik",
+nama_umkm_pembuat:"Pupuk Subur",
+harga:30000,
+stok:20,
+kategori_umkm:"Pertanian/Tanaman",
+gambar:"pupukorganik.jpeg"
+}
+
+];
+
+function tampilkanProduk(data){
+
+const container = document.getElementById("produkContainer");
+
+container.innerHTML = "";
+
+data.forEach(produk=>{
+
+container.innerHTML += `
+
+<div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+<img
+src="${produk.gambar}"
+alt="${produk.nama_produk}"
+class="w-full h-52 object-cover">
+
+<div class="p-5">
+
+<span class="bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-sm">
+${produk.kategori_umkm}
+</span>
+
+<h3 class="text-xl font-bold mt-3">
+${produk.nama_produk}
+</h3>
+
+<p class="text-gray-600">
+${produk.nama_umkm_pembuat}
+</p>
+
+<p class="text-pink-600 text-xl font-bold mt-2">
+Rp ${produk.harga.toLocaleString()}
+</p>
+
+<p class="mt-2">
+Stok: ${produk.stok}
+</p>
+
+<button
+onclick="beliProduk(${produk.id})"
+class="w-full bg-pink-500 hover:bg-pink-600 text-white py-3 rounded-xl mt-4">
+❤️ Dukung UMKM (Beli)
+</button>
+
+</div>
+</div>
+
+`;
+
+});
+
+}
+
+function filterKategori(kategori){
+
+if(kategori==="Semua"){
+tampilkanProduk(produkUMKM);
+return;
+}
+
+const hasil = produkUMKM.filter(
+item => item.kategori_umkm === kategori
+);
+
+tampilkanProduk(hasil);
+
+}
+
+document.getElementById("search")
+.addEventListener("keyup", function(){
+
+const keyword = this.value.toLowerCase();
+
+const hasil = produkUMKM.filter(item =>
+item.nama_produk.toLowerCase().includes(keyword) ||
+item.nama_umkm_pembuat.toLowerCase().includes(keyword)
+);
+
+tampilkanProduk(hasil);
+
+});
+
+function beliProduk(id){
+
+const produk = produkUMKM.find(item => item.id === id);
+
+if(produk.stok > 0){
+
+produk.stok--;
+
+alert(
+`💖 Terima kasih telah mendukung produk lokal ${produk.nama_umkm_pembuat}!\nSisa stok: ${produk.stok}`
+);
+
+tampilkanProduk(produkUMKM);
+
+}else{
+
+alert("❌ Stok habis!");
+
+}
+
+}
+
+tampilkanProduk(produkUMKM);
+
+</script>
+
+</body>
+</html>
